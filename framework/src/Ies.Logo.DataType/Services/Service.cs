@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Ies.Logo.Core;
+using Ies.Logo.DataType.AddTaxes;
 using Ies.Logo.DataType.AggregateRoot;
 using Ies.Logo.DataType.GlLinks;
 using Ies.Logo.DataType.Infrastructure;
@@ -10,7 +11,7 @@ using Ies.Logo.DataType.WhParams;
 namespace Ies.Logo.DataType.Services
 {
     [Serializable]
-    public class Service : AuditedAggregateRoot, IRecordStatus, IDetailedAuxilCode, IAuthCode, IPaymentCode, IDataSiteId, IDataNo
+    public class Service : AuditedAggregateRoot, IRecordStatus, IDetailedAuxilCode, IAuthCode, IPaymentCode, IProjectCode, IDataSiteId, IDataNo
     {
         public virtual ServiceCardType CardType { get; set; }
         public string DataNumber { get => Code; set => Code = value; }
@@ -29,6 +30,23 @@ namespace Ies.Logo.DataType.Services
         public virtual Nullable<int> DeductionPart2 { get; set; }
         public virtual Nullable<int> ExtAccessFlags { get; set; }
         public virtual Nullable<short> Currdif { get; set; }
+        public virtual string ParentCode { get; set; }
+        public virtual string CounterSrvCode { get; set; }
+        public virtual Nullable<int> OpposeSrvRef { get; set; }
+        public virtual string CpaCode { get; set; }
+        public virtual string DeductCode { get; set; }
+        public virtual string DeductDef { get; set; }
+        public virtual Nullable<short> ExemptFromTaxDecl { get; set; }
+        public virtual string GtipCode { get; set; }
+        public virtual Nullable<short> MultiAddTax { get; set; }
+        public virtual Nullable<short> Opex { get; set; }
+        public virtual string PublicCountryCode { get; set; }
+        public virtual string PublicCountryName { get; set; }
+        public virtual Nullable<short> TextInc { get; set; }
+        public virtual Nullable<short> TextIncEng { get; set; }
+        public virtual string UnitSerialCode { get; set; }
+        public virtual Nullable<short> VehicleExp { get; set; }
+        public virtual Nullable<short> VehicleRent { get; set; }
 
         #region Implementation 
         public virtual Nullable<short> RecordStatus { get; set; }
@@ -39,6 +57,7 @@ namespace Ies.Logo.DataType.Services
         public virtual string AuxilCode5 { get; set; }
         public virtual string AuthCode { get; set; }
         public virtual string PaymentCode { get; set; }
+        public virtual string ProjectCode { get; set; }
         public virtual Nullable<int> DataSiteId { get; set; }
         #endregion
 
@@ -46,6 +65,7 @@ namespace Ies.Logo.DataType.Services
         public virtual List<ServiceWhParam> WhParams { get; set; }
         public virtual List<ServiceUnit> Units { get; set; }
         public virtual List<GlLink> GlLinks { get; set; }
+        public virtual List<AddTax> AddTaxList { get; set; }
         #endregion
 
         public override LogoObjectType GetRootElementName()

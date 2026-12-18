@@ -32,10 +32,12 @@ namespace Ies.Logo.DataType.WhParams
               .Member(m => m.SafetyLevelFlag).Name("SAFETY_LEVEL_FLAG")
               .Member(m => m.BackOrderFlag).Name("BACKORDER_FLAG")
               .Member(m => m.OutFlag).Name("OUT_FLAG")
+#pragma warning disable CS0618 // Geriye uyumluluk: eski eşleme korunuyor
               .Member(m => m.Clas).Name("CLAS")
               .Member(m => m.DominantCode).Name("DOMINANTCODE")
               .Member(m => m.DominantFlag).Name("DOMINANTFLAG")
               .Member(m => m.ProcureInven).Name("PROCURE_INVEN")
+#pragma warning restore CS0618
               ;
         }
     }

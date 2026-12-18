@@ -50,6 +50,10 @@ namespace Ies.Logo.DataType.Items
                .Member(m => m.LotParty).Name("LOTPARTY")
                .Member(m => m.OutLotSize).Name("OUTLOTSIZE")
                .Member(m => m.CountFormPs).Name("COUNTFORMPS")
+               .Member(m => m.Clas).Name("CLAS")
+               .Member(m => m.DominantCode).Name("DOMINANTCODE")
+               .Member(m => m.DominantFlag).Name("DOMINANTFLAG")
+               .Member(m => m.ProcureInven).Name("PROCURE_INVEN")
                ;
         }
     }

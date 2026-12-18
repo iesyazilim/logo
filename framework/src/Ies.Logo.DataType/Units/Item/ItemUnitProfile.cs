@@ -30,6 +30,7 @@ namespace Ies.Logo.DataType.Units
                 .Member(m => m.UsefSalesclas).Name("USEF_SALESCLAS")
                 .Member(m => m.MtrlPriority).Name("MTRL_PRIORITY")
                 .Member(m => m.PurchPriority).Name("PURCH_PRIORTY")
+                .Member(m => m.SalesPriority).Name("SALES_PRIORITY")
                 .Member(m => m.Width).Name("WIDTH")
                 .Member(m => m.Lenght).Name("LENGTH")
                 .Member(m => m.Height).Name("HEIGHT")
@@ -51,6 +52,7 @@ namespace Ies.Logo.DataType.Units
                 .Member(m => m.GrossWeightCode).Name("GROSS_WGHT_CODE")
                 .Member(m => m.WithUnitBarcode).Name("WITHUNIT_BARCODE")
                 .Member(m => m.WbarcodeShift).Name("WBARCODESHIFT")
+                .Member(m => m.Formula).Name("FORMULA")
                 .Member(m => m.BarcodeList).Name("BARCODE_LIST")
                 ;
         }

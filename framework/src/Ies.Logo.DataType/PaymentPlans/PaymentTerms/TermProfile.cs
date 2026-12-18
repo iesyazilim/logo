@@ -41,6 +41,7 @@ namespace Ies.Logo.DataType.PaymentPlans
                 .Member(m => m.RepayplanCode).Name("REPAYPLAN_CODE")
                 .Member(m => m.TrCurr).Name("TR_CURR")
                 .Member(m => m.GlobalCode).Name("GLOBAL_CODE")
+                .Member(m => m.DiscList).Name("DISCLIST")
                 ;
         }
     }

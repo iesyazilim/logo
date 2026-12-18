@@ -32,6 +32,7 @@ namespace Ies.Logo.DataType.Projects
                 .Member(m => m.EndDate).Name("END_DATE")
                 .Member(m => m.ProjRespons).Name("PROJ_RESPONS")
                 .Member(m => m.Active).Name("ACTIVE")
+                .Member(m => m.DateControl).Name("DATE_CONTROL")
                 .Member(m => m.RecordStatus).Ignore()
                 ;
         }
