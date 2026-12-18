@@ -27,6 +27,10 @@ namespace Ies.Logo.DataType.Marks
             typeConfigurations
                 .Member(m => m.Code).Name("CODE")
                 .Member(m => m.Descr).Name("DESCR")
+                .Member(m => m.PayerId).Name("PAYERID")
+                // Marka XML'i özel kod / yetki kodunu ortak AUXIL_CODE / AUTH_CODE yerine SPECODE / CYPHCODE ile taşır.
+                .Member(m => m.AuxilCode).Name("SPECODE")
+                .Member(m => m.AuthCode).Name("CYPHCODE")
                 ;
         }
     }

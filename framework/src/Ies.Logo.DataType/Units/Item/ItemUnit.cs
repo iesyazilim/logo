@@ -37,6 +37,7 @@ namespace Ies.Logo.DataType.Units
         public virtual string GrossWeightCode { get; set; }
         public virtual string WithUnitBarcode { get; set; }
         public virtual Nullable<short> WbarcodeShift { get; set; }
+        public virtual string Formula { get; set; }
 
         #region Implementation
         public virtual Nullable<int> DataReference { get; set; }
