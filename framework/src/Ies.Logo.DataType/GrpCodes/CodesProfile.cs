@@ -32,6 +32,11 @@ namespace Ies.Logo.DataType.GrpCodes
                 .Member(m => m.Definition3).Name("DEFINITION3")
                 .Member(m => m.Color).Name("COLOR")
                 .Member(m => m.Wincolor).Name("WINCOLOR")
+                .Member(m => m.SpeCodeType1).Name("SPE_CODE_TYPE1")
+                .Member(m => m.SpeCodeType2).Name("SPE_CODE_TYPE2")
+                .Member(m => m.SpeCodeType3).Name("SPE_CODE_TYPE3")
+                .Member(m => m.SpeCodeType4).Name("SPE_CODE_TYPE4")
+                .Member(m => m.SpeCodeType5).Name("SPE_CODE_TYPE5")
                 ;
         }
     }
