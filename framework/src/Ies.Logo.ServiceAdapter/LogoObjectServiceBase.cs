@@ -1,6 +1,7 @@
 ﻿using Ies.Logo.Core;
 using Ies.Logo.Core.Configuration;
 using Ies.Logo.Core.Extensions;
+using Ies.Logo.ServiceAdapter.Versioning;
 using System;
 using System.Threading.Tasks;
 using System.Xml.Linq;
@@ -24,6 +25,15 @@ namespace Ies.Logo.ServiceAdapter
             {
                 dataType = (int)(LogoObjectType)(Enum.Parse(typeof(LogoObjectType), XDocument.Parse(xml).Root.Name.LocalName));
             }
+        }
+
+        /// <summary>
+        /// Bağlantıda LogoVersion verilmişse o versiyonda olmayan alanları siler; verilmemişse XML'i aynen döndürür.
+        /// </summary>
+        public string ApplyVersionFilter(string xml, int dataType)
+        {
+            var version = (Configuration as ILogoVersionConfiguration)?.LogoVersion;
+            return LogoFieldVersionFilter.Default.Apply(xml, dataType, version);
         }
 
         public string CheckParamterXml(Parameter parameter, string parameterXml, bool overrideParameterWithNull)
