@@ -11,6 +11,7 @@ namespace Ies.Logo.ServiceAdapter
         public override Task<int> AppendDataObjectAsync(string xml, int dataType = -1, Parameter parameter = null, bool overrideParameterWithNull = false)
         {
             CheckDataType(xml, ref dataType);
+            xml = ApplyVersionFilter(xml, dataType);
             Console.WriteLine($"AppendDataObject isteği DataType={dataType}\nXml={xml}");
             return Task.FromResult(1);
         }
