@@ -18,14 +18,6 @@ namespace Ies.Logo.DataType.WhParams
         public virtual Nullable<short> SafetyLevelFlag { get; set; }
         public virtual Nullable<short> BackOrderFlag { get; set; }
         public virtual Nullable<short> OutFlag { get; set; }
-        [Obsolete("Logo bu alanı WH_PARAM değil FACTORY_PARAM içinde bekler; FactoryParam.Clas kullanın.")]
-        public virtual Nullable<short> Clas { get; set; }
-        [Obsolete("Logo bu alanı WH_PARAM değil FACTORY_PARAM içinde bekler; FactoryParam.DominantCode kullanın.")]
-        public virtual string DominantCode { get; set; }
-        [Obsolete("Logo bu alanı WH_PARAM değil FACTORY_PARAM içinde bekler; FactoryParam.DominantFlag kullanın.")]
-        public virtual Nullable<short> DominantFlag { get; set; }
-        [Obsolete("Logo bu alanı WH_PARAM değil FACTORY_PARAM içinde bekler; FactoryParam.ProcureInven kullanın.")]
-        public virtual Nullable<int> ProcureInven { get; set; }
 
         #region Implementation
         public virtual Nullable<int> InternalReference { get; set; }
