@@ -38,9 +38,6 @@ namespace Ies.Logo.DataType.PaymentPlans
                 .Member(m => m.SeperateDays).Name("SEPERATE_DAYS")
                 .Member(m => m.LastDayMonth).Name("LAST_DAY_MONTH")
                 .Member(m => m.PaymentTerms).Name("PAYMENT_TERMS")
-#pragma warning disable CS0618 // Geriye uyumluluk: eski eşleme korunuyor
-                .Member(m => m.DiscList).Name("DISCLIST")
-#pragma warning restore CS0618
                 ;
         }
     }

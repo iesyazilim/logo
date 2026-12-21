@@ -7,7 +7,7 @@ namespace Ies.Logo.DataType.GrpCodes
     [Serializable]
     public class Codes : LogoBase, IGlobalId, IDataSiteId, IDataNo
     {
-        public static LogoObjectType XmlRoot => LogoObjectType.GRP_CODES;
+        public static LogoObjectType XmlRoot => LogoObjectType.SPE_CODES;
 
         public virtual Nullable<int> CodeType{ get; set; }
         public virtual Nullable<int> SpeCodeType{ get; set; }

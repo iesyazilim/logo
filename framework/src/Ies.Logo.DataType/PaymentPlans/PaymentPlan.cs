@@ -34,8 +34,6 @@ namespace Ies.Logo.DataType.PaymentPlans
 
         #region SubClasses
         public virtual List<Term> PaymentTerms { get; set; }
-        [Obsolete("Logo DISCLIST'i plan seviyesinde değil her TERM içinde bekler; Term.DiscList kullanın.")]
-        public virtual List<DiscPayln> DiscList { get; set; }
         #endregion
     }
 }
