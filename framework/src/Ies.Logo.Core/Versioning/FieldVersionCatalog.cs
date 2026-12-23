@@ -1,6 +1,4 @@
-using Ies.Logo.Core;
-
-namespace Ies.Logo.ServiceAdapter.Versioning
+namespace Ies.Logo.Core.Versioning
 {
     /// <summary>
     /// Logo'ya sonradan eklenen alanlar ve geldikleri versiyon. Bir alan yalnız bir kez, geldiği versiyonla yazılır;
@@ -11,7 +9,11 @@ namespace Ies.Logo.ServiceAdapter.Versioning
     /// Örnek:
     ///   b.Object(LogoObjectType.SALES_INVOICES)
     ///       .Since("2.90.00.00", "INVOICE/ALAN_ADI")
-    ///       .Since("2.88.00.00", "INVOICE/TRANSACTIONS/TRANSACTION/ALAN_ADI");
+    ///       .Since("2.88.00.00", "INVOICE/TRANSACTIONS/TRANSACTION/ALAN_ADI")
+    ///       .NotInOrBelow("2.41.00.01", "INVOICE/BASKA_ALAN");
+    ///
+    /// Since("2.90.00.00"): alan 2.90.00.00'da geldi; 2.90.00.00 ve üstünde gider, altında silinir.
+    /// NotInOrBelow("2.41.00.01"): alan 2.41.00.01'de yok; 2.41.00.01 ve altında silinir, üstünde gider.
     /// </summary>
     internal static class FieldVersionCatalog
     {

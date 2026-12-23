@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
 
-namespace Ies.Logo.ServiceAdapter.Versioning
+namespace Ies.Logo.Core.Versioning
 {
     /// <summary>
     /// Verilen Logo versiyonunda bulunmayan alanları XML'den siler.

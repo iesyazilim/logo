@@ -1,4 +1,5 @@
-﻿using IesGatewayGeneral;
+﻿using Ies.Logo.Core.Versioning;
+using IesGatewayGeneral;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -166,6 +167,11 @@ namespace Ies.Logo.Core.Configuration
         }
         #endregion
 
+        /// <summary>
+        /// Bağlantıda LogoVersion verilmişse o versiyonda olmayan kolonları varsayılan değerleriyle değiştirir; verilmemişse sorguyu aynen döndürür.
+        /// </summary>
+        public string ApplyVersionFilter(string query) => LogoColumnVersionFilter.Default.Apply(query, LogoVersion);
+
         #region GatewayRequest
         private GeneralSvcClient CreateClient()
         {
@@ -196,7 +202,7 @@ namespace Ies.Logo.Core.Configuration
         {
             var client = CreateClient();
 
-            var result = await client.GetQueryAsync(query, parameters, ServiceKey);
+            var result = await client.GetQueryAsync(ApplyVersionFilter(query), parameters, ServiceKey);
 
             if (!result.IsSuccess)
                 throw new Exception(result.Error);
@@ -208,7 +214,7 @@ namespace Ies.Logo.Core.Configuration
         {
             var client = CreateClient();
 
-            var result = client.GetQuery(query, parameters, ServiceKey);
+            var result = client.GetQuery(ApplyVersionFilter(query), parameters, ServiceKey);
 
             if (!result.IsSuccess)
                 throw new Exception(result.Error);
@@ -220,7 +226,7 @@ namespace Ies.Logo.Core.Configuration
         {
             var client = CreateClient();
 
-            var result = await client.GetMultipleQueryAsync(query, parameters, ServiceKey);
+            var result = await client.GetMultipleQueryAsync(ApplyVersionFilter(query), parameters, ServiceKey);
 
             if (!result.IsSuccess)
                 throw new Exception(result.Error);
@@ -232,7 +238,7 @@ namespace Ies.Logo.Core.Configuration
         {
             var client = CreateClient();
 
-            var result = client.GetMultipleQuery(query, parameters, ServiceKey);
+            var result = client.GetMultipleQuery(ApplyVersionFilter(query), parameters, ServiceKey);
 
             if (!result.IsSuccess)
                 throw new Exception(result.Error);
@@ -244,7 +250,7 @@ namespace Ies.Logo.Core.Configuration
         {
             var client = CreateClient();
 
-            var result = await client.ExecuteAsync(query, parameters, ServiceKey);
+            var result = await client.ExecuteAsync(ApplyVersionFilter(query), parameters, ServiceKey);
 
             if (!result.IsSuccess)
                 throw new Exception(result.Error);
@@ -256,7 +262,7 @@ namespace Ies.Logo.Core.Configuration
         {
             var client = CreateClient();
 
-            var result = client.Execute(query, parameters, ServiceKey);
+            var result = client.Execute(ApplyVersionFilter(query), parameters, ServiceKey);
 
             if (!result.IsSuccess)
                 throw new Exception(result.Error);

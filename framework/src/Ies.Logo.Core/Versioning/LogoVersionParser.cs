@@ -1,7 +1,6 @@
-using Ies.Logo.Core;
 using System;
 
-namespace Ies.Logo.ServiceAdapter.Versioning
+namespace Ies.Logo.Core.Versioning
 {
     public static class LogoVersionParser
     {
