@@ -26,10 +26,20 @@ namespace Ies.Logo.ServiceAdapter.Versioning
             }
 
             /// <summary>Bu alanlar <paramref name="version"/> ile Logo'ya geldi; daha eski versiyonlarda silinir.</summary>
-            public ObjectRules Since(string version, params string[] paths)
-            {
-                var since = LogoVersionParser.Parse(version);
+            public ObjectRules Since(string version, params string[] paths) => Add(LogoVersionParser.Parse(version), paths);
 
+            /// <summary>
+            /// Bu alanların <paramref name="version"/> ve altında olmadığı biliniyor, geldiği versiyon bilinmiyor.
+            /// Verilen versiyonda ve daha eskilerinde silinir, üstünde gönderilir.
+            /// </summary>
+            public ObjectRules NotInOrBelow(string version, params string[] paths)
+            {
+                var last = LogoVersionParser.Parse(version);
+                return Add(new Version(last.Major, last.Minor, last.Build, last.Revision + 1), paths);
+            }
+
+            private ObjectRules Add(Version since, string[] paths)
+            {
                 if (!builder.Rules.TryGetValue(dataType, out var objectRules))
                     builder.Rules[dataType] = objectRules = new Dictionary<string, Version>(StringComparer.Ordinal);
 

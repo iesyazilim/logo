@@ -103,6 +103,40 @@ namespace Ies.Logo.ServiceAdapter
                     .Since("2.90", "INVOICE/X")));
         }
 
+        [DataTestMethod]
+        [DataRow("2.40", false)]
+        [DataRow("2.41.00.00", false)]
+        [DataRow("2.41.00.01", false)]
+        [DataRow("V2.41.00.01", false)]
+        [DataRow("2.41.00.02", true)]
+        [DataRow("2.42", true)]
+        [DataRow(null, true)]
+        public void NotInOrBelow_VerilenVersiyonDahilSilinir(string version, bool kalir)
+        {
+            var filter = new LogoFieldVersionFilter(b => b
+                .Object(LogoObjectType.SALES_INVOICES)
+                    .NotInOrBelow("2.41.00.01", "INVOICE/NEW_HEADER"));
+
+            Assert.AreEqual(kalir, filter.Apply(InvoiceXml, Invoices, version).Contains("NEW_HEADER"));
+        }
+
+        [DataTestMethod]
+        [DataRow(LogoObjectType.PURCHASE_DISPATCHES)]
+        [DataRow(LogoObjectType.SALES_DISPATCHES)]
+        public void VarsayilanKatalog_EskiIrsaliyedeOlmayanAlanlariSiler(LogoObjectType type)
+        {
+            var xml = $@"<{type}><DISPATCH DBOP=""INS""><NUMBER>~</NUMBER><DATE>23.12.2026</DATE><DOC_DATE>23.12.2026</DOC_DATE><DOC_TIME>1</DOC_TIME>" +
+                "<EDESPATCH>1</EDESPATCH><EINVOICE_DRIVERNAME1>A</EINVOICE_DRIVERNAME1><EARCHIVEDETR_PLATENUM3>B</EARCHIVEDETR_PLATENUM3>" +
+                "<TRANSACTIONS><TRANSACTION><MASTER_CODE>P</MASTER_CODE><VATEXCEPT_CODE>351</VATEXCEPT_CODE><SL_DETAILS><SERIAL_LOT_TRN><SL_CODE>L</SL_CODE>" +
+                $"<TIBBICIHAZURTDATE>01.01.2026</TIBBICIHAZURTDATE></SERIAL_LOT_TRN></SL_DETAILS></TRANSACTION></TRANSACTIONS></DISPATCH></{type}>";
+
+            var names = XDocument.Parse(LogoFieldVersionFilter.Default.Apply(xml, (int)type, "2.41.00.01")).Descendants().Select(e => e.Name.LocalName).ToArray();
+
+            CollectionAssert.AreEqual(new[] { type.ToString(), "DISPATCH", "NUMBER", "DATE", "TRANSACTIONS", "TRANSACTION", "MASTER_CODE", "SL_DETAILS", "SERIAL_LOT_TRN", "SL_CODE" }, names);
+            Assert.AreSame(xml, LogoFieldVersionFilter.Default.Apply(xml, (int)type, "2.41.00.02"));
+            Assert.AreSame(xml, LogoFieldVersionFilter.Default.Apply(xml, (int)type, null));
+        }
+
         [TestMethod]
         public void VarsayilanKatalog_Yuklenir()
         {
