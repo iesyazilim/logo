@@ -4,7 +4,7 @@ using Ies.Logo.DataType.Infrastructure;
 namespace Ies.Logo.DataType.Items
 {
     [Serializable]
-    public class FactoryParam : ILogo
+    public class FactoryParam : ILogo, IInternalReference
     {
         public virtual Nullable<int> FactoryNr { get; set; }
         public virtual Nullable<int> Specialized { get; set; }
@@ -34,5 +34,13 @@ namespace Ies.Logo.DataType.Items
         public virtual Nullable<int>LotParty { get; set; }
         public virtual Nullable<decimal> OutLotSize { get; set; }
         public virtual Nullable<int> CountFormPs { get; set; }
+        public virtual Nullable<short> Clas { get; set; }
+        public virtual string DominantCode { get; set; }
+        public virtual Nullable<short> DominantFlag { get; set; }
+        public virtual Nullable<int> ProcureInven { get; set; }
+
+        #region Implementation
+        public virtual Nullable<int> InternalReference { get; set; }
+        #endregion
     }
 }

@@ -7,7 +7,7 @@ namespace Ies.Logo.DataType.GrpCodes
     [Serializable]
     public class Codes : LogoBase, IGlobalId, IDataSiteId, IDataNo
     {
-        public static LogoObjectType XmlRoot => LogoObjectType.GRP_CODES;
+        public static LogoObjectType XmlRoot => LogoObjectType.SPE_CODES;
 
         public virtual Nullable<int> CodeType{ get; set; }
         public virtual Nullable<int> SpeCodeType{ get; set; }
@@ -18,6 +18,11 @@ namespace Ies.Logo.DataType.GrpCodes
         public virtual string Definition3 { get; set; }
         public virtual Nullable<int> Color{ get; set; }
         public virtual Nullable<int> Wincolor{ get; set; }
+        public virtual Nullable<short> SpeCodeType1 { get; set; }
+        public virtual Nullable<short> SpeCodeType2 { get; set; }
+        public virtual Nullable<short> SpeCodeType3 { get; set; }
+        public virtual Nullable<short> SpeCodeType4 { get; set; }
+        public virtual Nullable<short> SpeCodeType5 { get; set; }
 
         #region Implementation
         public virtual string GlobalId { get; set; }

@@ -32,15 +32,14 @@ namespace Ies.Logo.DataType.Xml
         #region SerializerInstance
         public static IExtendedXmlSerializer Get<T>()
         {
-            if (!Serializers.TryGetValue(typeof(T), out IExtendedXmlSerializer serializer))
+            // Dictionary eşzamanlı okuma/yazmaya güvenli değil; okuma da kilit içinde yapılmalı.
+            lock (Serializers)
             {
-                lock (Serializers)
-                {
-                    if (!Serializers.TryGetValue(typeof(T), out serializer))
-                        serializer = CreateSerializer(Serializers, typeof(T));
-                }
+                if (!Serializers.TryGetValue(typeof(T), out IExtendedXmlSerializer serializer))
+                    serializer = CreateSerializer(Serializers, typeof(T));
+
+                return serializer;
             }
-            return serializer;
         }
         public static Dictionary<Type, IExtendedXmlSerializer> CreateSerializers()
         {

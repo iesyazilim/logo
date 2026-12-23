@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Ies.Logo.Core;
+using Ies.Logo.DataType.AddTaxes;
 using Ies.Logo.DataType.AggregateRoot;
 using Ies.Logo.DataType.DefinitionFields;
 using Ies.Logo.DataType.GlLinks;
@@ -11,7 +12,7 @@ using Ies.Logo.DataType.WhParams;
 namespace Ies.Logo.DataType.Items
 {
     [Serializable]
-    public class Item : AuditedAggregateRoot, IRecordStatus, IGroupCode, ISpecialCode, IPaymentCode, IProjectCode, IDetailedAuxilCode, IGlobalId, IDataNo
+    public class Item : AuditedAggregateRoot, IRecordStatus, IGroupCode, ISpecialCode, IPaymentCode, IProjectCode, IDetailedAuxilCode, IGlobalId, IDataSiteId, IDataNo
     {
         public static LogoObjectType XmlRoot => LogoObjectType.ITEMS;
 
@@ -153,6 +154,71 @@ namespace Ies.Logo.DataType.Items
         public virtual string Keyword5 { get; set; }
         #endregion
         public virtual string SubsGoodCode { get; set; }
+        public virtual Nullable<short> AddCost { get; set; }
+        public virtual string CpaCode { get; set; }
+        public virtual string DeductCode { get; set; }
+        public virtual string DeductDef { get; set; }
+        public virtual string PurchDeductCode { get; set; }
+        #region DemandMeetSort
+        public virtual string DemandMeetSortFld1 { get; set; }
+        public virtual string DemandMeetSortFld2 { get; set; }
+        public virtual string DemandMeetSortFld3 { get; set; }
+        public virtual string DemandMeetSortFld4 { get; set; }
+        public virtual string DemandMeetSortFld5 { get; set; }
+        #endregion
+        public virtual Nullable<int> DraftOfferBrws { get; set; }
+        public virtual Nullable<int> EximRegTypRef { get; set; }
+        public virtual string FaUsefulLifeCode1 { get; set; }
+        public virtual string FaUsefulLifeCode2 { get; set; }
+        public virtual string ForeCastCode { get; set; }
+        public virtual Nullable<int> GainType { get; set; }
+        public virtual string GtinUno { get; set; }
+        public virtual Nullable<int> LevelControl { get; set; }
+        #region Mold
+        public virtual Nullable<short> Mold { get; set; }
+        public virtual Nullable<int> MoldFactor { get; set; }
+        public virtual Nullable<short> MoldLifeAsRatio { get; set; }
+        public virtual Nullable<int> MoldLifeTrackType { get; set; }
+        public virtual Nullable<DateTime> MoldMaintBegDate { get; set; }
+        public virtual Nullable<decimal> MoldMaintLife { get; set; }
+        public virtual Nullable<int> MoldMaintLifeType { get; set; }
+        public virtual Nullable<int> MoldMaintNumber { get; set; }
+        public virtual Nullable<decimal> MoldMaintPeriod { get; set; }
+        public virtual Nullable<int> MoldMaintPerUnit { get; set; }
+        public virtual Nullable<int> MoldMaintType { get; set; }
+        public virtual Nullable<decimal> MoldUsageLife { get; set; }
+        #endregion
+        public virtual Nullable<short> NoDiscount { get; set; }
+        public virtual Nullable<short> ObtainType { get; set; }
+        public virtual string OrdCmPriceTypeCode { get; set; }
+        #region Payer
+        public virtual Nullable<short> PayerActive { get; set; }
+        public virtual string PayerBarcode { get; set; }
+        public virtual string PayerId { get; set; }
+        public virtual string PayerName { get; set; }
+        public virtual Nullable<decimal> PayerPurchPrice { get; set; }
+        public virtual Nullable<decimal> PayerSalesPrice { get; set; }
+        public virtual string PayerSubtitle { get; set; }
+        #endregion
+        public virtual Nullable<decimal> PordAmountTolerance { get; set; }
+        public virtual Nullable<decimal> SordAmountTolerance { get; set; }
+        public virtual Nullable<int> ProdClRef { get; set; }
+        public virtual Nullable<int> ProductLevel { get; set; }
+        public virtual Nullable<decimal> ProfitMarginRate { get; set; }
+        public virtual string PublicCountryCode { get; set; }
+        public virtual string PublicCountryName { get; set; }
+        public virtual Nullable<decimal> PurchDispRateTot { get; set; }
+        public virtual Nullable<decimal> SalesDispRateTot { get; set; }
+        public virtual Nullable<int> QprodDepartment { get; set; }
+        #region QprodSub
+        public virtual Nullable<decimal> QprodSubAmount { get; set; }
+        public virtual Nullable<int> QprodSubDepartment { get; set; }
+        public virtual Nullable<int> QprodSubSourceIndex { get; set; }
+        public virtual string QprodSubUnitCode { get; set; }
+        #endregion
+        public virtual Nullable<decimal> SalesLimitQuantity { get; set; }
+        public virtual Nullable<short> TibbiCihaz { get; set; }
+        public virtual string Tsenr { get; set; }
 
         #region Implementation
         public virtual Nullable<short> RecordStatus { get; set; }
@@ -166,6 +232,7 @@ namespace Ies.Logo.DataType.Items
         public virtual string PaymentCode { get; set; }
         public virtual string ProjectCode { get; set; }
         public virtual string GlobalId { get; set; }
+        public virtual Nullable<int> DataSiteId { get; set; }
         #endregion
 
         #region SubClasses
@@ -184,6 +251,9 @@ namespace Ies.Logo.DataType.Items
         public virtual List<VrntCodeTemp> VrntCodeTemps { get; set; }
         public virtual List<VrntCodeTemp> VrntExcpTemps { get; set; }
         public virtual List<ItemSubstitute> Alternatives { get; set; }
+        public virtual List<AddTax> AddTaxList { get; set; }
+        public virtual List<Label> LabelList { get; set; }
+        public virtual List<QProd> QProdSubconts { get; set; }
         #endregion
     }
 }

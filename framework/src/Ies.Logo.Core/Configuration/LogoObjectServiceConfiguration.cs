@@ -1,7 +1,8 @@
 ﻿namespace Ies.Logo.Core.Configuration
 {
-    public class LogoObjectServiceConfiguration : LogoConfiguration, ILogoObjectServiceConfiguration
+    public class LogoObjectServiceConfiguration : LogoConfiguration, ILogoObjectServiceConfiguration, ILogoVersionConfiguration
     {
+        public string LogoVersion { get; set; }
         public string EndpointAddress { get; set; }
         public string GeneralEndpointAddress { get; set; }
         public string ServiceKey { get; set; }

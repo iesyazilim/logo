@@ -7,6 +7,7 @@ on:
     paths:
       - 'framework/**'
       - 'modules/**'
+  workflow_dispatch:
 
 env:
     PackagePath: '${{ github.workspace }}\packages'
@@ -19,7 +20,11 @@ jobs:
   rel-publish:
   
     runs-on: windows-latest
-    
+
+    permissions:
+      id-token: write   # nuget.org trusted publishing (OIDC)
+      contents: write   # release-action tag/release oluşturabilsin
+
     steps:
       
       - uses: actions/checkout@v2
@@ -43,8 +48,14 @@ jobs:
         working-directory: .\resources\commands
         shell: powershell
 
+      - name: NuGet login (OIDC)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       - name: Push package
-        run: dotnet nuget push ${{ env.PackagePath }}\*.nupkg -k ${{ secrets.NUGET_API_KEY }} -s ${{ env.NugetSourceUrl }}
+        run: dotnet nuget push ${{ env.PackagePath }}\*.nupkg -k ${{ steps.login.outputs.NUGET_API_KEY }} -s ${{ env.NugetSourceUrl }}
         
       - uses: ncipollo/release-action@v1
         with:

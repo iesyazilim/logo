@@ -22,6 +22,8 @@ namespace Ies.Logo.DataType.PaymentPlans
         public virtual string CrdcardCode { get; set; }
         public virtual Nullable<int> PpGroupRef { get; set; }
         public virtual string GlobalCode { get; set; }
+        public virtual Nullable<short> SeperateDays { get; set; }
+        public virtual Nullable<short> LastDayMonth { get; set; }
 
         #region Implementation
         public virtual Nullable<short> RecordStatus { get; set; }
@@ -32,7 +34,6 @@ namespace Ies.Logo.DataType.PaymentPlans
 
         #region SubClasses
         public virtual List<Term> PaymentTerms { get; set; }
-        public virtual List<DiscPayln> DiscList { get; set; }
         #endregion
     }
 }

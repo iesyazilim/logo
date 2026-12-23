@@ -42,6 +42,7 @@ namespace Ies.Logo.DataType.SlDetails
                 .Member(m => m.RemQuantity).Name("REM_QUANTITY")
                 .Member(m => m.LuRemQuantity).Name("LU_REM_QUANTITY")
                 .Member(m => m.DateExpired).Name("DATE_EXPIRED")
+                .Member(m => m.DateUrt).Name("DATE_URT")
                 .Member(m => m.TibbiCihazUrtDate).Name("TIBBICIHAZURTDATE")
                 .Member(m => m.RateScore).Name("RATE_SCORE")
                 .Member(m => m.OutCost).Name("OUT_COST")
@@ -64,6 +65,8 @@ namespace Ies.Logo.DataType.SlDetails
                 .Member(m => m.GrpBegCode).Name("GRP_BEG_CODE")
                 .Member(m => m.GrpEndCode).Name("GRP_END_CODE")
                 .Member(m => m.Guid).Name("GUID")
+                .Member(m => m.Specode).Name("SPECODE")
+                .Member(m => m.Specode2).Name("SPECODE2")
                 ;
         }
     }

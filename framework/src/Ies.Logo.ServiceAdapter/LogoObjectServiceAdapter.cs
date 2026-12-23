@@ -61,6 +61,7 @@ namespace Ies.Logo.ServiceAdapter
         {
             SvcClient client = CreateClient();
             CheckDataType(xml, ref dataType);
+            xml = ApplyVersionFilter(xml, dataType);
 
             var result = await client.AppendDataObjectAsync(new AppendDataObjectRequest
             {

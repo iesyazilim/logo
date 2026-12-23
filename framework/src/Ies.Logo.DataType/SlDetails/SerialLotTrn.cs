@@ -24,6 +24,7 @@ namespace Ies.Logo.DataType.SlDetails
         public virtual Nullable<decimal> RemQuantity { get; set; }
         public virtual Nullable<decimal> LuRemQuantity { get; set; }
         public virtual Nullable<DateTime> DateExpired { get; set; }
+        public virtual Nullable<DateTime> DateUrt { get; set; }
         public virtual Nullable<DateTime> TibbiCihazUrtDate { get; set; }
         public virtual Nullable<int> RateScore { get; set; }
         public virtual Nullable<decimal> OutCost { get; set; }
@@ -46,6 +47,8 @@ namespace Ies.Logo.DataType.SlDetails
         public virtual string GrpBegCode { get; set; }
         public virtual string GrpEndCode { get; set; }
         public virtual string Guid { get; set; }
+        public virtual string Specode { get; set; }
+        public virtual string Specode2 { get; set; }
 
         #region Implementation
         public virtual Nullable<int> DataSiteId { get; set; }

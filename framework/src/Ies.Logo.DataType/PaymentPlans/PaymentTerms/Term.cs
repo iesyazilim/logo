@@ -1,9 +1,10 @@
 ﻿using System;
 using Ies.Logo.DataType.Infrastructure;
+using System.Collections.Generic;
 
 namespace Ies.Logo.DataType.PaymentPlans
 {
-    public class Term : ILogo
+    public class Term : ILogo, IInternalReference
     {
         public virtual Nullable<int> Lineno{ get; set; }
         public virtual Nullable<int> AfterDays{ get; set; }
@@ -21,5 +22,10 @@ namespace Ies.Logo.DataType.PaymentPlans
         public virtual string RepayplanCode{ get; set; }
         public virtual Nullable<int> TrCurr{ get; set; }
         public virtual string GlobalCode{ get; set; }
+        public virtual List<DiscPayln> DiscList { get; set; }
+
+        #region Implementation
+        public virtual Nullable<int> InternalReference { get; set; }
+        #endregion
     }
 }
