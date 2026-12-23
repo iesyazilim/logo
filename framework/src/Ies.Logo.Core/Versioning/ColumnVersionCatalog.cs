@@ -22,11 +22,39 @@ namespace Ies.Logo.Core.Versioning
                 .NotInOrBelow("2.41.00.01", "0", "EDESPATCH")
                 .NotInOrBelow("2.41.00.01", "''", "VATEXCEPTCODE", "VATEXCEPTREASON");
 
-            b.Table("STLINE")
-                .NotInOrBelow("2.41.00.01", "''", "VATEXCEPTCODE", "VATEXCEPTREASON");
-
             b.Table("SLTRANS")
                 .NotInOrBelow("2.41.00.01", "NULL", "TIBBICIHAZURTDATE");
+
+            b.Table("BNFICHE")
+                .NotInOrBelow("2.41.00.01", "0", "FTIME", "EXIMVAT");
+
+            b.Table("BNFLINE")
+                .NotInOrBelow("2.41.00.01", "''", "SPECODE2");
+
+            b.Table("CLFLINE")
+                .NotInOrBelow("2.41.00.01", "0", "AFFECTCOST");
+
+            b.Table("CSROLL")
+                .NotInOrBelow("2.41.00.01", "''", "DOCODE");
+
+            b.Table("CSCARD")
+                .NotInOrBelow("2.41.00.01", "0", "STATUS");
+
+            b.Table("EMFICHE")
+                .NotInOrBelow("2.41.00.01", "0", "PROJECTREF");
+
+            b.Table("EMFLINE")
+                .NotInOrBelow("2.41.00.01", "0", "PROJECTREF")
+                .NotInOrBelow("2.41.00.01", "''", "TCKNO");
+
+            b.Table("KSLINES")
+                .NotInOrBelow("2.41.00.01", "({alias}.HOUR_*16777216+{alias}.MINUTE_*65536)", "TIME_");
+
+            b.Table("EMCENTER")
+                .NotInOrBelow("2.41.00.01", "''", "SPECODE2", "SPECODE3", "SPECODE4", "SPECODE5");
+
+            b.Table("SHIPINFO")
+                .NotInOrBelow("2.41.00.01", "''", "TITLE");
 
             b.Table("EINVOICEDET").NotInOrBelow("2.41.00.01", "''",
                 "DRIVERNAME1", "DRIVERSURNAME1", "DRIVERTCKNO1", "PLATENUM1", "CHASSISNUM1",
