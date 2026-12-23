@@ -14,6 +14,10 @@ namespace Ies.Logo.DataType.Dispatches
         public string DataNumber { get => Number; set => Number = value; }
         public virtual string Number { get; set; }
         public virtual DispatchType Type { get; set; }
+        /// <summary>
+        /// Yalnız standart dışı fiş türlerinde satış / satınalma nesnesini belirler, standart türlerde dikkate alınmaz. Logo'ya gönderilmez.
+        /// </summary>
+        public virtual Nullable<bool> IsSales { get; set; }
         public virtual string DocTrackNr { get; set; }
         public virtual Nullable<DateTime> Date { get; set; }
         public virtual Nullable<int> Time { get; set; }
@@ -223,7 +227,6 @@ namespace Ies.Logo.DataType.Dispatches
                 case DispatchType.ConsignmentInDispatch:
                 case DispatchType.PurchaseReturn:
                 case DispatchType.ConsignmentInReturnDispatch:
-                default:
                     return LogoObjectType.PURCHASE_DISPATCHES;
 
                 case DispatchType.SalesRetailReturn:
@@ -232,8 +235,13 @@ namespace Ies.Logo.DataType.Dispatches
                 case DispatchType.SalesRetail:
                 case DispatchType.SalesWholesale:
                 case DispatchType.ConsignmentOutDispatch:
-                case DispatchType.MaterialSubcontractingEntrySlip:
                     return LogoObjectType.SALES_DISPATCHES;
+
+                case DispatchType.MaterialSubcontractingEntrySlip:
+                    return IsSales == false ? LogoObjectType.PURCHASE_DISPATCHES : LogoObjectType.SALES_DISPATCHES;
+
+                default:
+                    return IsSales == true ? LogoObjectType.SALES_DISPATCHES : LogoObjectType.PURCHASE_DISPATCHES;
             }
         }
     }

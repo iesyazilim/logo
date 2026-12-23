@@ -202,6 +202,7 @@ namespace Ies.Logo.DataType.Dispatches
                 .Member(m => m.LockControlDef).Name("LOC_CONTROL_OFF")
                 .Member(m => m.CampaingCode).Name("CAMPAIGN_CODE")
                 .Member(m => m.Itext).Name("ITEXT")
+                .Member(m => m.IsSales).Ignore()
                 ;
         }
     }
