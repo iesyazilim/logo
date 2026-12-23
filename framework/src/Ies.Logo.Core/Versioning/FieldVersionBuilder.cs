@@ -1,8 +1,7 @@
-using Ies.Logo.Core;
 using System;
 using System.Collections.Generic;
 
-namespace Ies.Logo.ServiceAdapter.Versioning
+namespace Ies.Logo.Core.Versioning
 {
     /// <summary>
     /// Alan → Logo'ya eklendiği versiyon kayıtlarını toplar.

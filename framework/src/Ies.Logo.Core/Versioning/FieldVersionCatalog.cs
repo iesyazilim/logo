@@ -1,6 +1,4 @@
-using Ies.Logo.Core;
-
-namespace Ies.Logo.ServiceAdapter.Versioning
+namespace Ies.Logo.Core.Versioning
 {
     /// <summary>
     /// Logo'ya sonradan eklenen alanlar ve geldikleri versiyon. Bir alan yalnız bir kez, geldiği versiyonla yazılır;

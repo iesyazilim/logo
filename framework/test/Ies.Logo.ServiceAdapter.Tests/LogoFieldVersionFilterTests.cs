@@ -1,6 +1,6 @@
 using Ies.Logo.Core;
 using Ies.Logo.Core.Configuration;
-using Ies.Logo.ServiceAdapter.Versioning;
+using Ies.Logo.Core.Versioning;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
 using System.Xml.Linq;

@@ -1,7 +1,7 @@
 ﻿using Ies.Logo.Core;
 using Ies.Logo.Core.Configuration;
 using Ies.Logo.Core.Extensions;
-using Ies.Logo.ServiceAdapter.Versioning;
+using Ies.Logo.Core.Versioning;
 using System;
 using System.Threading.Tasks;
 using System.Xml.Linq;
