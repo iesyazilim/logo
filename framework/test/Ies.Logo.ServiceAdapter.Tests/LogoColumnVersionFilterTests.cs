@@ -64,6 +64,15 @@ namespace Ies.Logo.ServiceAdapter
         }
 
         [DataTestMethod]
+        [DataRow("SELECT F(K.DATE_,K.TIME_) D FROM LG_001_01_KSLINES K", "SELECT F(K.DATE_,(K.HOUR_*16777216+K.MINUTE_*65536)) D FROM LG_001_01_KSLINES K")]
+        [DataRow("SELECT C.CODE FROM LG_001_01_CSCARD C WHERE C.STATUS = 0", "SELECT C.CODE FROM LG_001_01_CSCARD C WHERE 0 = 0")]
+        [DataRow("SELECT L.VATEXCEPTCODE A FROM LG_001_01_STLINE L", "SELECT L.VATEXCEPTCODE A FROM LG_001_01_STLINE L")]
+        public void VarsayilanKatalog_SorguyuBeklenenHaleGetirir(string query, string expected)
+        {
+            Assert.AreEqual(expected, Apply(query));
+        }
+
+        [DataTestMethod]
         [DataRow("STFICHE", "LG_001_01_STFICHE")]
         [DataRow("STFICHE", "[dbo].[LG_001_01_STFICHE]")]
         [DataRow("ITEMS", "LG_001_ITEMS")]

@@ -132,7 +132,7 @@ namespace Ies.Logo.ServiceAdapter
 
             var names = XDocument.Parse(LogoFieldVersionFilter.Default.Apply(xml, (int)type, "2.41.00.01")).Descendants().Select(e => e.Name.LocalName).ToArray();
 
-            CollectionAssert.AreEqual(new[] { type.ToString(), "DISPATCH", "NUMBER", "DATE", "TRANSACTIONS", "TRANSACTION", "MASTER_CODE", "SL_DETAILS", "SERIAL_LOT_TRN", "SL_CODE" }, names);
+            CollectionAssert.AreEqual(new[] { type.ToString(), "DISPATCH", "NUMBER", "DATE", "TRANSACTIONS", "TRANSACTION", "MASTER_CODE", "VATEXCEPT_CODE", "SL_DETAILS", "SERIAL_LOT_TRN", "SL_CODE" }, names);
             Assert.AreSame(xml, LogoFieldVersionFilter.Default.Apply(xml, (int)type, "2.41.00.02"));
             Assert.AreSame(xml, LogoFieldVersionFilter.Default.Apply(xml, (int)type, null));
         }
