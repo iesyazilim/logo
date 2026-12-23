@@ -75,6 +75,16 @@ namespace Ies.Logo.DataType.Dispatches
         public virtual string EArchivedetrDriverTckno1 { get; set; }
         public virtual string EArchivedetrPlateNum1 { get; set; }
         public virtual string EArchivedetrChassisNum1 { get; set; }
+        public virtual string EArchivedetrDriverName2 { get; set; }
+        public virtual string EArchivedetrDriverSurname2 { get; set; }
+        public virtual string EArchivedetrDriverTckno2 { get; set; }
+        public virtual string EArchivedetrPlateNum2 { get; set; }
+        public virtual string EArchivedetrChassisNum2 { get; set; }
+        public virtual string EArchivedetrDriverName3 { get; set; }
+        public virtual string EArchivedetrDriverSurname3 { get; set; }
+        public virtual string EArchivedetrDriverTckno3 { get; set; }
+        public virtual string EArchivedetrPlateNum3 { get; set; }
+        public virtual string EArchivedetrChassisNum3 { get; set; }
         // e-Arşiv alıcı bilgileri (perakende satış irsaliyesi; havuz carisinde gerçek müşteri)
         public virtual Nullable<int> EArchivedetrLogicalref { get; set; }
         public virtual Nullable<int> EArchivedetrStref { get; set; }   // irsaliye referansı (faturada INVOICEREF)
