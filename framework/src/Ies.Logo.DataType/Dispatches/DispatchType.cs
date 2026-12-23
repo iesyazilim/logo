@@ -40,6 +40,9 @@ namespace Ies.Logo.DataType.Dispatches
         [XmlEnum("9")]
         ConsignmentOutDispatch = 9,
 
+        [XmlEnum("30")]
+        MaterialSubcontractingEntrySlip = 30,
+
         #endregion
     }
 }

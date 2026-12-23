@@ -222,6 +222,7 @@ namespace Ies.Logo.DataType.Dispatches
                 case DispatchType.SalesRetail:
                 case DispatchType.SalesWholesale:
                 case DispatchType.ConsignmentOutDispatch:
+                case DispatchType.MaterialSubcontractingEntrySlip:
                     return LogoObjectType.SALES_DISPATCHES;
             }
         }
