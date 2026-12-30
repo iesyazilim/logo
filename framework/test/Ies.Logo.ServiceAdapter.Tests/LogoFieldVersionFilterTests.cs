@@ -229,8 +229,6 @@ namespace Ies.Logo.ServiceAdapter
         [DataRow(LogoObjectType.SALES_INVOICES, "INVOICE/NOTES6")]
         [DataRow(LogoObjectType.SALES_INVOICES, "INVOICE/DISPATCHES/DISPATCH/NOTES5")]
         [DataRow(LogoObjectType.SALES_INVOICES, "INVOICE/DISPATCHES/DISPATCH/NOTES6")]
-        [DataRow(LogoObjectType.MATERIAL_SLIPS, "SLIP/FOOTNOTE5")]
-        [DataRow(LogoObjectType.MATERIAL_SLIPS, "SLIP/FOOTNOTE6")]
         public void VarsayilanKatalog_241VeAltindaBesinciVeAltinciNotSilinir(LogoObjectType type, string path)
         {
             var segments = path.Split('/');

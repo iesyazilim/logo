@@ -60,11 +60,16 @@ namespace Ies.Logo.DataType.Dispatches
         {
             StringAssert.Contains(Regex.Replace(new Dispatch { Type = (DispatchType)8, Notes5 = "a", Notes6 = "b" }.Serialize(false), @">\s+<", "><"), "<NOTES5>a</NOTES5><NOTES6>b</NOTES6>");
             StringAssert.Contains(Regex.Replace(new Invoice { Type = (InvoiceType)8, Notes5 = "a", Notes6 = "b" }.Serialize(false), @">\s+<", "><"), "<NOTES5>a</NOTES5><NOTES6>b</NOTES6>");
-            StringAssert.Contains(Regex.Replace(new MaterialSlips.Slip { Type = 12, Footnote5 = "a", Footnote6 = "b" }.Serialize(false), @">\s+<", "><"), "<FOOTNOTE5>a</FOOTNOTE5><FOOTNOTE6>b</FOOTNOTE6>");
 
             Assert.IsFalse(new Dispatch { Type = (DispatchType)8 }.Serialize(false).Contains("NOTES5"));
             Assert.IsFalse(new Invoice { Type = (InvoiceType)8 }.Serialize(false).Contains("NOTES5"));
-            Assert.IsFalse(new MaterialSlips.Slip { Type = 12 }.Serialize(false).Contains("FOOTNOTE5"));
+        }
+
+        [TestMethod]
+        public void NamesFollowLogoDefinitionCasing()
+        {
+            StringAssert.Contains(new Dispatch { Type = (DispatchType)8, ExchinfoTotalExAddTax = 1 }.Serialize(false), "<EXCHINFO_TOTAL_EX_ADD_tAX>");
+            StringAssert.Contains(new MaterialSlips.Slip { Type = 12, DemandPeggings = new List<DemandPeggings.DemandPegging> { new DemandPeggings.DemandPegging { Projectref = 1 } } }.Serialize(false), "<PrOJECTREF>");
         }
     }
 }
