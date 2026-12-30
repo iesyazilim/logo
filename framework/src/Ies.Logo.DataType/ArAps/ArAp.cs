@@ -267,6 +267,7 @@ namespace Ies.Logo.DataType.ArAps
         public virtual string SenderLabelDispatch { get; set; }
         public virtual string Name { get; set; }
         public virtual string Surname { get; set; }
+        public virtual Nullable<int> DriverRef { get; set; }
         public virtual Nullable<short> LabelInfo { get; set; }
         public virtual Nullable<short> InsteadOfDispatch { get; set; }
         public virtual Nullable<short> EArchiveSendeMode { get; set; }
