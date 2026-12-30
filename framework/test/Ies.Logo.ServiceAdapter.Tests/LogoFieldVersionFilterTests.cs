@@ -207,6 +207,10 @@ namespace Ies.Logo.ServiceAdapter
         [DataRow(LogoObjectType.ARP_VOUCHERS, "ARP_VOUCHER/GUID")]
         [DataRow(LogoObjectType.GL_VOUCHERS, "GL_VOUCHER/TRANSACTIONS/TRANSACTION/AUXIL_CODE2")]
         [DataRow(LogoObjectType.QPRODUCTIONS, "QPRODUCTION/TRANSACTIONS/TRANSACTION/COMP_TYPE")]
+        [DataRow(LogoObjectType.SD_TRANSACTIONS, "SD_TRANSACTION/ATTACHMENT_INVOICE/INVOICE/EARCHIVEDETR_INSTEADOFDESP")]
+        [DataRow(LogoObjectType.SD_TRANSACTIONS, "SD_TRANSACTION/ATTACHMENT_INVOICE/INVOICE/EINSTEAD_OF_DISPATCH")]
+        [DataRow(LogoObjectType.SPE_CODES, "CODES/DEFINITION2")]
+        [DataRow(LogoObjectType.SPE_CODES, "CODES/DEFINITION3")]
         public void VarsayilanKatalog_Yalniz233VeAltindaOlmayanAlaniSiler(LogoObjectType type, string path)
         {
             var segments = path.Split('/');
@@ -229,6 +233,8 @@ namespace Ies.Logo.ServiceAdapter
         [DataRow(LogoObjectType.SALES_INVOICES, "INVOICE/NOTES6")]
         [DataRow(LogoObjectType.SALES_INVOICES, "INVOICE/DISPATCHES/DISPATCH/NOTES5")]
         [DataRow(LogoObjectType.SALES_INVOICES, "INVOICE/DISPATCHES/DISPATCH/NOTES6")]
+        [DataRow(LogoObjectType.SD_TRANSACTIONS, "SD_TRANSACTION/ATTACHMENT_INVOICE/INVOICE/NOTES5")]
+        [DataRow(LogoObjectType.SD_TRANSACTIONS, "SD_TRANSACTION/ATTACHMENT_INVOICE/INVOICE/NOTES6")]
         public void VarsayilanKatalog_241VeAltindaBesinciVeAltinciNotSilinir(LogoObjectType type, string path)
         {
             var segments = path.Split('/');
