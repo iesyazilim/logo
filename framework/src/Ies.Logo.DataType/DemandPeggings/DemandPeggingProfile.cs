@@ -61,7 +61,7 @@ namespace Ies.Logo.DataType.DemandPeggings
                 .Member(m => m.MainUEdit).Name("MAIN_U_EDIT")
                 .Member(m => m.Price).Name("PRICE")
                 .Member(m => m.PayplanCode).Name("PAYPLAN_CODE")
-                .Member(m => m.Projectref).Name("PROJECTREF")
+                .Member(m => m.Projectref).Name("PrOJECTREF") // Logo'nun tanımında böyle yazılı, adlar büyük-küçük harfe duyarlı
                 .Member(m => m.Variantcode).Name("VARIANTCODE")
                 .Member(m => m.Variantname).Name("VARIANTNAME")
                 ;

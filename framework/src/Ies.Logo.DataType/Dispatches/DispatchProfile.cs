@@ -176,7 +176,7 @@ namespace Ies.Logo.DataType.Dispatches
                 .Member(m => m.ExchinfoTotalVat).Name("EXCHINFO_TOTAL_VAT")
                 .Member(m => m.ExchinfoGrossTotal).Name("EXCHINFO_GROSS_TOTAL")
                 .Member(m => m.ExchinfoTotalAddTax).Name("EXCHINFO_TOTAL_ADD_TAX")
-                .Member(m => m.ExchinfoTotalExAddTax).Name("EXCHINFO_TOTAL_EX_ADD_TAX")
+                .Member(m => m.ExchinfoTotalExAddTax).Name("EXCHINFO_TOTAL_EX_ADD_tAX") // Logo'nun tanımında böyle yazılı, adlar büyük-küçük harfe duyarlı
                 .Member(m => m.ExchinfoBagkur).Name("EXCHINFO_BAGKUR")
                 .Member(m => m.ExchinfoStopaj).Name("EXCHINFO_STOPAJ")
                 .Member(m => m.ExchinfoSsdf).Name("EXCHINFO_SSDF")
