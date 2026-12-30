@@ -65,6 +65,8 @@ namespace Ies.Logo.ServiceAdapter
 
         [DataTestMethod]
         [DataRow("SELECT F(K.DATE_,K.TIME_) D FROM LG_001_01_KSLINES K", "SELECT F(K.DATE_,(K.HOUR_*16777216+K.MINUTE_*65536)) D FROM LG_001_01_KSLINES K")]
+        [DataRow("SELECT I.GENEXP4 A,I.GENEXP5 B,I.GENEXP6 C FROM LG_001_01_INVOICE I", "SELECT I.GENEXP4 A,'' B,'' C FROM LG_001_01_INVOICE I")]
+        [DataRow("SELECT S.GENEXP5 B,S.GENEXP6 C FROM LG_001_01_STFICHE S", "SELECT '' B,'' C FROM LG_001_01_STFICHE S")]
         [DataRow("SELECT C.CODE FROM LG_001_01_CSCARD C WHERE C.STATUS = 0", "SELECT C.CODE FROM LG_001_01_CSCARD C WHERE 0 = 0")]
         [DataRow("SELECT L.VATEXCEPTCODE A FROM LG_001_01_STLINE L", "SELECT L.VATEXCEPTCODE A FROM LG_001_01_STLINE L")]
         public void VarsayilanKatalog_SorguyuBeklenenHaleGetirir(string query, string expected)
@@ -82,6 +84,17 @@ namespace Ies.Logo.ServiceAdapter
         {
             var filter = new LogoColumnVersionFilter(b => b.Table(table).NotInOrBelow(Old, "0", "X"));
             Assert.AreEqual($"SELECT 0 A FROM {sqlName} T", filter.Apply($"SELECT T.X A FROM {sqlName} T", Old));
+        }
+
+        [DataTestMethod]
+        [DataRow("SELECT T.EINVOICE A FROM LG_001_01_STFICHE T", "SELECT 0 A FROM LG_001_01_STFICHE T")]
+        [DataRow("SELECT T.NAME4 A FROM LG_001_ITEMS T", "SELECT '' A FROM LG_001_ITEMS T")]
+        [DataRow("SELECT T.DEFINITION2 A FROM LG_001_SRVCARD T", "SELECT '' A FROM LG_001_SRVCARD T")]
+        [DataRow("SELECT T.DEFINITION3 A FROM LG_001_SPECODES T", "SELECT '' A FROM LG_001_SPECODES T")]
+        public void VarsayilanKatalog_233deOlmayanKolon_241deOkunur(string query, string expected)
+        {
+            Assert.AreEqual(expected, Apply(query, "2.33.00.01"));
+            Assert.AreEqual(query, Apply(query, "2.41.00.01"));
         }
 
         [TestMethod]

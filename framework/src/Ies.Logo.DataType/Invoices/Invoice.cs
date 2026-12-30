@@ -252,6 +252,8 @@ namespace Ies.Logo.DataType.Invoices
         public virtual string Notes2 { get; set; }
         public virtual string Notes3 { get; set; }
         public virtual string Notes4 { get; set; }
+        public virtual string Notes5 { get; set; }
+        public virtual string Notes6 { get; set; }
         public virtual string PaymentCode { get; set; }
         public virtual Nullable<short> Division { get; set; }
         public virtual Nullable<short> Department { get; set; }

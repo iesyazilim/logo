@@ -20,7 +20,11 @@ namespace Ies.Logo.Core.Versioning
                 .NotInOrBelow("2.41.00.01", "{alias}.DATE_", "DOCDATE")
                 .NotInOrBelow("2.41.00.01", "{alias}.FTIME", "DOCTIME")
                 .NotInOrBelow("2.41.00.01", "0", "EDESPATCH")
-                .NotInOrBelow("2.41.00.01", "''", "VATEXCEPTCODE", "VATEXCEPTREASON");
+                .NotInOrBelow("2.41.00.01", "''", "VATEXCEPTCODE", "VATEXCEPTREASON", "GENEXP5", "GENEXP6")
+                .NotInOrBelow("2.33.00.01", "0", "EINVOICE", "EINVOICETYP");
+
+            b.Table("INVOICE")
+                .NotInOrBelow("2.41.00.01", "''", "GENEXP5", "GENEXP6");
 
             b.Table("SLTRANS")
                 .NotInOrBelow("2.41.00.01", "NULL", "TIBBICIHAZURTDATE");
@@ -52,6 +56,18 @@ namespace Ies.Logo.Core.Versioning
 
             b.Table("EMCENTER")
                 .NotInOrBelow("2.41.00.01", "''", "SPECODE2", "SPECODE3", "SPECODE4", "SPECODE5");
+
+            b.Table("CLCARD")
+                .NotInOrBelow("2.41.00.01", "0", "PROFILEIDDESP");
+
+            b.Table("ITEMS")
+                .NotInOrBelow("2.33.00.01", "''", "NAME4");
+
+            b.Table("SRVCARD")
+                .NotInOrBelow("2.33.00.01", "''", "DEFINITION2");
+
+            b.Table("SPECODES")
+                .NotInOrBelow("2.33.00.01", "''", "DEFINITION2", "DEFINITION3");
 
             b.Table("SHIPINFO")
                 .NotInOrBelow("2.41.00.01", "''", "TITLE");
