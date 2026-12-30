@@ -205,6 +205,8 @@ namespace Ies.Logo.DataType.Dispatches
         public virtual string Notes2 { get; set; }
         public virtual string Notes3 { get; set; }
         public virtual string Notes4 { get; set; }
+        public virtual string Notes5 { get; set; }
+        public virtual string Notes6 { get; set; }
         public virtual string PaymentCode { get; set; }
         public virtual string TradingGrp { get; set; }
         public virtual Nullable<int> DataSiteId { get; set; }
