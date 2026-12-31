@@ -219,6 +219,8 @@ namespace Ies.Logo.DataType.Items
         public virtual Nullable<decimal> SalesLimitQuantity { get; set; }
         public virtual Nullable<short> TibbiCihaz { get; set; }
         public virtual string Tsenr { get; set; }
+        public virtual string Itext { get; set; }
+        public virtual string ItextEng { get; set; }
 
         #region Implementation
         public virtual Nullable<short> RecordStatus { get; set; }

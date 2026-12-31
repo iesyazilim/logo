@@ -219,6 +219,8 @@ namespace Ies.Logo.DataType.Items
                 .Member(m => m.SalesLimitQuantity).Name("SALES_LIMIT_QUANTITY")
                 .Member(m => m.TibbiCihaz).Name("TIBBICIHAZ")
                 .Member(m => m.Tsenr).Name("TSENR")
+                .Member(m => m.Itext).Name("ITEXT")
+                .Member(m => m.ItextEng).Name("ITEXTENG")
                 .Member(m => m.FactoryParams).Name("FACTORY_PARAMS")
                 .Member(m => m.WhParams).Name("WH_PARAMS")
                 .Member(m => m.Characteristics).Name("CHARACTERISTICS")

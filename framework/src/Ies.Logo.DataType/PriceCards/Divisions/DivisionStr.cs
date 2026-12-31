@@ -9,6 +9,6 @@ namespace Ies.Logo.DataType.PriceCards.Divisions
     public class DivisionStr : ILogo, IInternalReference
     {
         public Nullable<int> InternalReference { get; set; }
-        public Nullable<short> DivisionCodes { get; set; }
+        public string DivisionCodes { get; set; }
     }
 }
