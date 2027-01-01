@@ -1,9 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using Ies.Logo.Core;
+﻿using Ies.Logo.Core;
 using Ies.Logo.DataType.AggregateRoot;
 using Ies.Logo.DataType.DefinitionFields;
 using Ies.Logo.DataType.Infrastructure;
+using System;
+using System.Collections.Generic;
 
 namespace Ies.Logo.DataType.BankAccounts
 {
@@ -68,6 +68,13 @@ namespace Ies.Logo.DataType.BankAccounts
         public virtual string DefCashAccCode { get; set; }
         public virtual string PosTerminalNo { get; set; }
         public virtual Nullable<decimal> StopajPer { get; set; }
+        public virtual string BatchNo { get; set; }
+        public virtual string PosTerminalNo2 { get; set; }
+        public virtual Nullable<short> UsePosTerminal1 { get; set; }
+        public virtual Nullable<short> UsePosTerminal2 { get; set; }
+        public virtual Nullable<short> Branch { get; set; }
+        public virtual Nullable<short> VatAccount { get; set; }
+        public virtual Nullable<short> IsPreciousMetal { get; set; }
 
         #region Implementation
         public virtual Nullable<short> RecordStatus { get; set; }

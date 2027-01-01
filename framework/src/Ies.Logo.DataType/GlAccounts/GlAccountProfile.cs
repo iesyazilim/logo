@@ -24,6 +24,7 @@ namespace Ies.Logo.DataType.GlAccounts
             typeConfigurations.Name<T>("GL_ACCOUNT");
 
             typeConfigurations
+                .Member(m => m.Active).Name("ACTIVE")
                 .Member(m => m.Code).Name("CODE")
                 .Member(m => m.Description).Name("DESCRIPTION")
                 .Member(m => m.Description2).Name("DESCRIPTION2")
@@ -68,6 +69,17 @@ namespace Ies.Logo.DataType.GlAccounts
                 .Member(m => m.EcoCode4).Name("ECO_CODE4")
                 .Member(m => m.VatReflAccCode).Name("VAT_REFL_ACC_CODE")
                 .Member(m => m.VatReflOthAccCode).Name("VAT_REFL_OTH_ACC_CODE")
+                .Member(m => m.FtFlags).Name("FTFLAGS")
+                .Member(m => m.Tckno).Name("TCKNO")
+                .Member(m => m.PersCompany).Name("PERSCOMPANY")
+                .Member(m => m.IsCash).Name("IS_CASH")
+                .Member(m => m.ReflectIncAccRef).Name("REFLECTINCACCREF")
+                .Member(m => m.ReflectOutAccRef).Name("REFLECTOUTCACCREF")
+                .Member(m => m.InfCorrAccRef).Name("INFCORRACCREF")
+                .Member(m => m.PosDiffAccRef).Name("POSDIFFACCREF")
+                .Member(m => m.NegDiffAccRef).Name("NEGDIFFACCREF")
+                .Member(m => m.PIndexCalcTyp).Name("PINDEXCALCTYP")
+                .Member(m => m.DefnFldsList).Name("DEFNFLDSLIST")
                 ;
         }
     }

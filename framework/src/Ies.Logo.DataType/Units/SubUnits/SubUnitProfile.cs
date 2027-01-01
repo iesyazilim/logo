@@ -32,7 +32,20 @@ namespace Ies.Logo.DataType.Units.SubUnits
                 .Member(m => m.ConvFact1).Name("CONV_FACT1")
                 .Member(m => m.ConvFact2).Name("CONV_FACT2")
                 .Member(m => m.Divisible).Name("DIVISIBLE")
-                .Member(m => m.GlobalCode).Name("GLOBAL_CODE");
+                .Member(m => m.GlobalCode).Name("GLOBAL_CODE")
+                .Member(m => m.Width).Name("WIDTH")
+                .Member(m => m.Length).Name("LENGTH")
+                .Member(m => m.Height).Name("HEIGHT")
+                .Member(m => m.Area).Name("AREA")
+                .Member(m => m.Volume).Name("VOLUME")
+                .Member(m => m.Weight).Name("WEIGHT")
+                .Member(m => m.WidthCode).Name("WIDTH_CODE")
+                .Member(m => m.LengthCode).Name("LENGTH_CODE")
+                .Member(m => m.HeightCode).Name("HEIGHT_CODE")
+                .Member(m => m.AreaCode).Name("AREA_CODE")
+                .Member(m => m.VolumeCode).Name("VOLUME_CODE")
+                .Member(m => m.WeightCode).Name("WEIGHT_CODE")
+                ;
         }
     }
 }

@@ -31,6 +31,8 @@ namespace Ies.Logo.DataType.SalesPeople
                 .Member(m => m.FirmNo).Name("FIRM_NO")
                 .Member(m => m.Targets).Name("TARGETS")
                 .Member(m => m.Type).Name("TYPE")
+                .Member(m => m.UserId).Name("USER_ID")
+                .Member(m => m.EmailAddr).Name("EMAILADDR")
                 .Member(m => m.ClList).Name("CL_LIST")
                 ;
         }

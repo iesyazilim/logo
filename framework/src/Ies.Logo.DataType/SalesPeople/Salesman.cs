@@ -14,6 +14,8 @@ namespace Ies.Logo.DataType.SalesPeople
         public virtual int FirmNo { get; set; }
         public virtual int Targets { get; set; }
         public virtual Nullable<int> Type { get; set; }
+        public virtual Nullable<int> UserId { get; set; }
+        public virtual string EmailAddr { get; set; }
 
         #region Implementation
         public virtual string AuxilCode { get; set; }
