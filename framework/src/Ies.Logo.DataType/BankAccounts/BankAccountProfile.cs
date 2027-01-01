@@ -80,6 +80,13 @@ namespace Ies.Logo.DataType.BankAccounts
                 .Member(m => m.DefCashAccCode).Name("DEF_CASH_ACC_CODE")
                 .Member(m => m.PosTerminalNo).Name("POS_TERMINAL_NO")
                 .Member(m => m.StopajPer).Name("STOPAJ_PER")
+                .Member(m => m.BatchNo).Name("BATCH_NO")
+                .Member(m => m.PosTerminalNo2).Name("POSTERMINALNUM2")
+                .Member(m => m.UsePosTerminal1).Name("POSTERMINALNUMUSE01")
+                .Member(m => m.UsePosTerminal2).Name("POSTERMINALNUMUSE02")
+                .Member(m => m.Branch).Name("BRANCH")
+                .Member(m => m.VatAccount).Name("VATACC")
+                .Member(m => m.IsPreciousMetal).Name("ISPRECIOUSMETAL")
                 .Member(m => m.DefnFldsList).Name("DEFNFLDSLIST")
                 ;
         }

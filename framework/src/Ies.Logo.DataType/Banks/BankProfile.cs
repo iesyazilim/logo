@@ -47,7 +47,8 @@ namespace Ies.Logo.DataType.Banks
                 .Member(m => m.Email).Name("E_MAIL")
                 .Member(m => m.WebUrl).Name("WEB_URL")
                 .Member(m => m.CorrpAcc).Name("CORRP_ACC")
-                .Member(m => m.Voen).Name("VOEN");
+                .Member(m => m.Voen).Name("VOEN")
+                .Member(m => m.DefnFldsList).Name("DEFNFLDSLIST");
         }
     }
 }

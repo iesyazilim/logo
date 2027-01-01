@@ -1,16 +1,19 @@
 ﻿using System;
+using System.Collections.Generic;
 using Ies.Logo.Core;
 using Ies.Logo.DataType.AggregateRoot;
+using Ies.Logo.DataType.DefinitionFields;
 using Ies.Logo.DataType.Infrastructure;
 
 namespace Ies.Logo.DataType.GlAccounts
 {
     [Serializable]
-    public class GlAccount : AuditedAggregateRoot, IRecordStatus, ISpecialCode, IGroupCode, IDataSiteId, IDataNo
+    public class GlAccount : AuditedAggregateRoot, IRecordStatus, ISpecialCode, IDetailedAuxilCode, IGroupCode, IDataSiteId, IDataNo
     {
         public static LogoObjectType XmlRoot => LogoObjectType.GL_ACCOUNTS;
 
         public string DataNumber { get => Code; set => Code = value; }
+        public virtual Nullable<short> Active { get; set; }
         public virtual string Code { get; set; }
         public virtual string Description{ get; set; }
         public virtual string Description2{ get; set; }
@@ -55,13 +58,31 @@ namespace Ies.Logo.DataType.GlAccounts
         public virtual string EcoCode4 { get; set; }
         public virtual string VatReflAccCode{ get; set; }
         public virtual string VatReflOthAccCode{ get; set; }
+        public virtual string FtFlags { get; set; }
+        public virtual string Tckno { get; set; }
+        public virtual Nullable<short> PersCompany { get; set; }
+        public virtual Nullable<short> IsCash { get; set; }
+        public virtual Nullable<int> ReflectIncAccRef { get; set; }
+        public virtual Nullable<int> ReflectOutAccRef { get; set; }
+        public virtual Nullable<int> InfCorrAccRef { get; set; }
+        public virtual Nullable<int> PosDiffAccRef { get; set; }
+        public virtual Nullable<int> NegDiffAccRef { get; set; }
+        public virtual Nullable<short> PIndexCalcTyp { get; set; }
 
         #region Implementation
         public virtual Nullable<short> RecordStatus { get; set; }
         public virtual string AuthCode { get; set; }
         public virtual string AuxilCode { get; set; }
+        public virtual string AuxilCode2 { get; set; }
+        public virtual string AuxilCode3 { get; set; }
+        public virtual string AuxilCode4 { get; set; }
+        public virtual string AuxilCode5 { get; set; }
         public virtual string GroupCode { get; set; }
         public virtual Nullable<int> DataSiteId { get; set; }
+        #endregion
+
+        #region SubClasses
+        public virtual List<DefnFld> DefnFldsList { get; set; }
         #endregion
     }
 }

@@ -28,6 +28,7 @@ namespace Ies.Logo.DataType.Units
                 .Member(m => m.Code).Name("CODE")
                 .Member(m => m.Description).Name("DESCRIPTION")
                 .Member(m => m.Type).Name("TYPE")
+                .Member(m => m.ItemSpecific).Name("ITEM_SPECIFIC")
                 .Member(m => m.Units).Name("UNITS");
 
         }
